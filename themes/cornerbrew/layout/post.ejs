@@ -1,0 +1,19 @@
+<article class="post-single">
+    <h1 class="post-title">
+        <%= page.title %>
+    </h1>
+    <div class="post-meta">
+        <%= page.date.format('YYYY-MM-DD') %>
+            · <%- page.categories.map(cat=> `<a href="${url_for(cat.path)}">${cat.name}</a>`).join(' / ') %>
+    </div>
+
+    <div class="post-content">
+        <%- defer_images(page.content) %>
+    </div>
+
+    <% if (page.tags && page.tags.length) { %>
+        <div class="tags">
+            <%- page.tags.map(tag=> `<a href="${url_for(tag.path)}">#${tag.name}</a>`).join(' ') %>
+        </div>
+        <% } %>
+</article>

@@ -1,0 +1,80 @@
+<main class="container">
+    <div class="archive-header">
+        <% if (page.year) { %>
+            <!-- 月份归档页面 -->
+            <h1 class="archive-title">
+                <%= page.year %> 年 <%= page.month %> 月 归档
+            </h1>
+            <p class="archive-count">
+                <%= page.posts.length %> 篇文章
+            </p>
+            <% } else { %>
+                <!-- 主归档页面 -->
+                <h1 class="archive-title">全部归档</h1>
+                <p class="archive-count">共 <%= site.posts.length %> 篇文章</p>
+                <% } %>
+    </div>
+
+    <div class="archive-wrapper">
+        <% if (page.year && page.month) { %>
+            <!-- ==================== 月份归档：显示文章列表 ==================== -->
+            <% if (page.posts && page.posts.length> 0) { %>
+                <div class="posts">
+                    <% page.posts.each(function(post){ %>
+                        <article class="post">
+                            <h2 class="post-title">
+                                <a href="<%- url_for(post.path) %>">
+                                    <%= post.title || '无标题' %>
+                                </a>
+                            </h2>
+                            <div class="post-meta">
+                                <%= post.date.format('YYYY-MM-DD') %>
+                            </div>
+                            <div class="post-excerpt">
+                                <%- defer_images(post.excerpt || post.content.substring(0, 200).replace(/<[^>]+>/g, '') + '...') %>
+                            </div>
+                            <a href="<%- url_for(post.path) %>" class="read-more">继续阅读 →</a>
+                        </article>
+                        <% }) %>
+                </div>
+                <% } else { %>
+                    <p class="empty-state">该月份还没有文章～</p>
+                    <% } %>
+
+                        <% } else { %>
+                            <!-- ==================== 主归档页面：年月分组列表 ==================== -->
+                            <% const postsByYear={}; site.posts.sort('date', -1).forEach(post=> {
+                                const year = post.date.year();
+                                if (!postsByYear[year]) postsByYear[year] = [];
+                                postsByYear[year].push(post);
+                                });
+                                %>
+
+                                <% Object.keys(postsByYear).sort().reverse().forEach(year=> { %>
+                                    <div class="year-block">
+                                        <h2 class="year-title">
+                                            <%= year %> 年
+                                        </h2>
+                                        <ul class="month-list">
+                                            <% const postsByMonth={}; postsByYear[year].forEach(post=> {
+                                                const m = post.date.format('MM');
+                                                if (!postsByMonth[m]) postsByMonth[m] = [];
+                                                postsByMonth[m].push(post);
+                                                });
+                                                %>
+                                                <% Object.keys(postsByMonth).sort().reverse().forEach(month=> { %>
+                                                    <li>
+                                                        <a href="/archives/<%= year %>/<%= month %>/"
+                                                            class="month-link">
+                                                            <%= parseInt(month) %> 月
+                                                                <span class="count">(<%= postsByMonth[month].length %>
+                                                                        )</span>
+                                                        </a>
+                                                    </li>
+                                                    <% }) %>
+                                        </ul>
+                                    </div>
+                                    <% }) %>
+                                        <% } %>
+    </div>
+</main>

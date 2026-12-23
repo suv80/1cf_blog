@@ -1,0 +1,16 @@
+<header>
+    <div class="header-inner">
+        <a href="<%- url_for('/') %>" class="logo">
+            ☕ CornerBrew
+        </a>
+        <p class="tagline">冰岛街角 · 治愈一隅</p>
+
+        <nav class="menu">
+            <% for (let name in theme.menu) { %>
+                <a href="<%- url_for(theme.menu[name]) %>">
+                    <%= name %>
+                </a>
+                <% } %>
+        </nav>
+    </div>
+</header>

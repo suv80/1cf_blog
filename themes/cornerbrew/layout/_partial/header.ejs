@@ -1,0 +1,25 @@
+<header>
+    <div class="header-inner">
+        <% if (theme.seasonal && theme.seasonal.christmas) { %>
+            <div class="christmas-garland" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        <% } %>
+        <a href="<%- url_for('/') %>" class="logo">☕ CornerBrew</a>
+        <p class="tagline">冰岛街角 · 治愈一隅</p>
+        <% if (theme.seasonal && theme.seasonal.christmas) { %>
+            <p class="seasonal-greeting">✦ 圣诞夜，慢慢喝一杯热咖啡</p>
+        <% } %>
+
+        <nav class="menu">
+            <% const currentPath=page.path || '' ; const isHome=currentPath==='' || currentPath==='index.html' ; %>
+                <% for (let name in theme.menu) { %>
+                    <% const link=theme.menu[name]; const isActive=(link==='/' && isHome) || (link !=='/' &&
+                        currentPath.includes(link.replace(/^\//, '' ))); %>
+                        <a href="<%- url_for(link) %>" class="<%= isActive ? 'active' : '' %>">
+                            <%= name %>
+                        </a>
+                        <% } %>
+        </nav>
+    </div>
+</header>

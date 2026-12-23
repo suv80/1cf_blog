@@ -1,0 +1,27 @@
+# CornerBrew - 街角咖啡 · 治愈主题
+title: 街角咖啡
+subtitle: 一杯咖啡，一段冰岛时光
+description: 简洁 · 干净 · 治愈
+author: Brolin
+
+# 颜色
+primary: "#6B4E3D"    # 咖啡棕
+accent: "#A8C4D0"     # 冰岛蓝灰
+background: "#F8F4F0"
+text: "#3C2F2F"
+
+menu:
+  首页: /
+  归档: /archives/
+  关于: /about/
+
+social:
+  github: https://github.com/yourname
+  instagram: https://instagram.com/yourname
+
+# 季节性点缀；节后改为 false 即可关闭。
+seasonal:
+  christmas: true
+
+# 首页封面图（请自行放入 images 文件夹）
+index_cover: /images/iceland-coffee.jpg
