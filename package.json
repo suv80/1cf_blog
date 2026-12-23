@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "hexo generate",
+    "build": "hexo clean && hexo generate",
     "clean": "hexo clean",
     "deploy": "hexo clean && hexo generate && wrangler deploy",
     "server": "hexo server"
@@ -22,5 +22,11 @@
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-server": "^3.0.0",
     "hexo-theme-landscape": "^1.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
